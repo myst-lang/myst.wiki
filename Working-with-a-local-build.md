@@ -3,7 +3,7 @@ When working on local changes to Myst, it's likely that you'll also have a globa
 A simple improvement to help clear up confusion (and to keep from having to remember the `./` all the time) is to make a symlink to `./bin/myst` somewhere on your `$PATH` with a different name - something like `myst-dev`. All it takes is a single symlink line:
 
 ```bash
-ln -s /usr/local/bin/myst-dev ./bin/myst
+ln -s /usr/local/bin/myst-dev `pwd`/bin/myst
 ```
 
 The target of the link (`./bin/myst` in the above line) is the binary with your local changes. The location of this file depends on how you built the binary. Using just `crystal build src/myst.cr`, the path will be `./myst` (as long as you compiled from the root directory of the project), but using `shards build` will create the binary at `./bin/myst` as shown above.
